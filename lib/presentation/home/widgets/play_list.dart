@@ -6,6 +6,7 @@ import 'package:spotify_app/core/configs/theme/app_colors.dart';
 import 'package:spotify_app/domain/entities/song/song.dart';
 import 'package:spotify_app/presentation/home/bloc/play_list_cubit.dart';
 import 'package:spotify_app/presentation/home/bloc/songs_state.dart';
+import 'package:spotify_app/presentation/song_player/pages/song_player.dart';
 
 /// Vertical list of every song, used as the "Playlist" section on Home.
 class PlayList extends StatelessWidget {
@@ -66,7 +67,17 @@ class PlayList extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: songs.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 20),
-                  itemBuilder: (context, index) => _PlayListTile(song: songs[index]),
+                  itemBuilder: (context, index) => InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            SongPlayerPage(songs: songs, startIndex: index),
+                      ),
+                    ),
+                    child: _PlayListTile(song: songs[index]),
+                  ),
                 ),
             ],
           ),

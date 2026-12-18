@@ -6,6 +6,7 @@ import 'package:spotify_app/domain/entities/song/song.dart';
 import 'package:spotify_app/presentation/home/bloc/news_songs_cubit.dart';
 import 'package:spotify_app/presentation/home/bloc/songs_state.dart';
 import 'package:spotify_app/presentation/home/widgets/song_cover.dart';
+import 'package:spotify_app/presentation/song_player/pages/song_player.dart';
 
 /// Horizontal carousel of the newest releases.
 class NewsSongs extends StatelessWidget {
@@ -35,7 +36,16 @@ class NewsSongs extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: songs.length,
             separatorBuilder: (_, __) => const SizedBox(width: 14),
-            itemBuilder: (context, index) => _NewsSongCard(song: songs[index]),
+            itemBuilder: (context, index) => GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      SongPlayerPage(songs: songs, startIndex: index),
+                ),
+              ),
+              child: _NewsSongCard(song: songs[index]),
+            ),
           );
         },
       ),

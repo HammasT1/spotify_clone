@@ -3,28 +3,28 @@
     "id": "1",
     "title": "Midnight Drive",
     "artist": "Nova Lane",
-    "duration": 214,
+    "duration": 20,
     "releaseDate": "2026-11-28",
     "coverUrl": "",
-    "songUrl": ""
+    "songUrl": "assets/songs/demo_1.wav"
   },
   {
     "id": "2",
     "title": "Golden Hour",
     "artist": "The Paper Kites Club",
-    "duration": 187,
+    "duration": 20,
     "releaseDate": "2026-11-12",
     "coverUrl": "",
-    "songUrl": ""
+    "songUrl": "assets/songs/demo_2.wav"
   },
   {
     "id": "3",
     "title": "Echoes",
     "artist": "Ayla Moon",
-    "duration": 241,
+    "duration": 20,
     "releaseDate": "2026-10-30",
     "coverUrl": "",
-    "songUrl": ""
+    "songUrl": "assets/songs/demo_3.wav"
   },
   {
     "id": "4",
