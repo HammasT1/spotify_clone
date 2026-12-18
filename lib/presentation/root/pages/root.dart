@@ -8,6 +8,7 @@ import 'package:spotify_app/presentation/home/bloc/news_songs_cubit.dart';
 import 'package:spotify_app/presentation/home/bloc/play_list_cubit.dart';
 import 'package:spotify_app/presentation/home/widgets/news_songs.dart';
 import 'package:spotify_app/presentation/home/widgets/play_list.dart';
+import 'package:spotify_app/presentation/song_player/widgets/mini_player.dart';
 
 class RootPage extends StatelessWidget {
   const RootPage({super.key});
@@ -21,6 +22,7 @@ class RootPage extends StatelessWidget {
       ],
       child: Builder(
         builder: (context) => Scaffold(
+          bottomNavigationBar: const MiniPlayer(),
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,

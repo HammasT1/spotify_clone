@@ -37,13 +37,7 @@ class NewsSongs extends StatelessWidget {
             itemCount: songs.length,
             separatorBuilder: (_, __) => const SizedBox(width: 14),
             itemBuilder: (context, index) => GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) =>
-                      SongPlayerPage(songs: songs, startIndex: index),
-                ),
-              ),
+              onTap: () => openSongPlayer(context, songs, index),
               child: _NewsSongCard(song: songs[index]),
             ),
           );

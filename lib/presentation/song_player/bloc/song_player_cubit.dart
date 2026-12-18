@@ -5,6 +5,9 @@ import 'package:just_audio/just_audio.dart';
 import 'package:spotify_app/domain/entities/song/song.dart';
 import 'package:spotify_app/presentation/song_player/bloc/song_player_state.dart';
 
+/// One app-wide player, provided in main.dart, so music keeps playing while
+/// the user moves between screens. The mini player and the full player page
+/// both read from it.
 class SongPlayerCubit extends Cubit<SongPlayerState> {
   final AudioPlayer _player = AudioPlayer();
   final List<StreamSubscription> _subscriptions = [];
@@ -13,8 +16,7 @@ class SongPlayerCubit extends Cubit<SongPlayerState> {
   // already skipped to another song doesn't start playing the old one.
   int _loadId = 0;
 
-  SongPlayerCubit({required List<SongEntity> songs, required int startIndex})
-    : super(SongPlayerState(songs: songs, index: startIndex)) {
+  SongPlayerCubit() : super(const SongPlayerState(songs: [], index: 0)) {
     _subscriptions.addAll([
       _player.positionStream.listen((p) => emit(state.copyWith(position: p))),
       _player.durationStream.listen(
@@ -25,7 +27,30 @@ class SongPlayerCubit extends Cubit<SongPlayerState> {
         if (s.processingState == ProcessingState.completed) _onCompleted();
       }),
     ]);
-    _load(startIndex);
+  }
+
+  /// Plays songs[index], with [songs] as the queue for next/previous.
+  /// Tapping the song that is already playing keeps it playing instead of
+  /// restarting it.
+  void playSongs(List<SongEntity> songs, int index) {
+    final isSameSong =
+        state.song?.id == songs[index].id && state.error == null;
+    emit(SongPlayerState(
+      songs: List.unmodifiable(songs),
+      index: index,
+      position: state.position,
+      duration: state.duration,
+      isPlaying: state.isPlaying,
+      isLoading: isSameSong && state.isLoading,
+    ));
+    if (!isSameSong) _load(index);
+  }
+
+  /// Stops playback and clears the queue, which hides the mini player.
+  Future<void> stop() async {
+    _loadId++;
+    await _player.stop();
+    emit(const SongPlayerState(songs: [], index: 0));
   }
 
   Future<void> _load(int index) async {

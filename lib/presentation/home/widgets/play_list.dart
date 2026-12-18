@@ -69,13 +69,7 @@ class PlayList extends StatelessWidget {
                   separatorBuilder: (_, __) => const SizedBox(height: 20),
                   itemBuilder: (context, index) => InkWell(
                     borderRadius: BorderRadius.circular(12),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            SongPlayerPage(songs: songs, startIndex: index),
-                      ),
-                    ),
+                    onTap: () => openSongPlayer(context, songs, index),
                     child: _PlayListTile(song: songs[index]),
                   ),
                 ),

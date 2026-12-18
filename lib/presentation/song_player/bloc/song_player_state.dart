@@ -15,11 +15,12 @@ class SongPlayerState {
     this.position = Duration.zero,
     this.duration = Duration.zero,
     this.isPlaying = false,
-    this.isLoading = true,
+    this.isLoading = false,
     this.error,
   });
 
-  SongEntity get song => songs[index];
+  /// The current song, or null when nothing has been played yet.
+  SongEntity? get song => songs.isEmpty ? null : songs[index];
   bool get hasNext => index < songs.length - 1;
   bool get hasPrevious => index > 0;
 

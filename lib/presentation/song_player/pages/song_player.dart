@@ -9,67 +9,73 @@ import 'package:spotify_app/presentation/home/widgets/song_cover.dart';
 import 'package:spotify_app/presentation/song_player/bloc/song_player_cubit.dart';
 import 'package:spotify_app/presentation/song_player/bloc/song_player_state.dart';
 
-class SongPlayerPage extends StatelessWidget {
-  final List<SongEntity> songs;
-  final int startIndex;
+/// Starts playing songs[index] (with [songs] as the queue) and opens the
+/// full player page.
+void openSongPlayer(BuildContext context, List<SongEntity> songs, int index) {
+  context.read<SongPlayerCubit>().playSongs(songs, index);
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const SongPlayerPage()),
+  );
+}
 
-  const SongPlayerPage({
-    super.key,
-    required this.songs,
-    required this.startIndex,
-  });
+/// Full-screen player. It reads the app-wide [SongPlayerCubit], so closing
+/// this page doesn't stop the music.
+class SongPlayerPage extends StatelessWidget {
+  const SongPlayerPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => SongPlayerCubit(songs: songs, startIndex: startIndex),
-      child: Scaffold(
-        appBar: const BasicAppbar(
-          title: Text(
-            'Now Playing',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
+    return Scaffold(
+      appBar: const BasicAppbar(
+        title: Text(
+          'Now Playing',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
-        body: BlocBuilder<SongPlayerCubit, SongPlayerState>(
-          builder: (context, state) {
-            return SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Center(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: SongCover(
-                            url: state.song.coverUrl,
-                            width: double.infinity,
-                            height: double.infinity,
-                            radius: 30,
-                          ),
+      ),
+      body: BlocBuilder<SongPlayerCubit, SongPlayerState>(
+        builder: (context, state) {
+          final song = state.song;
+          if (song == null) {
+            return const Center(child: Text('Nothing is playing.'));
+          }
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: SongCover(
+                          url: song.coverUrl,
+                          width: double.infinity,
+                          height: double.infinity,
+                          radius: 30,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
-                    _SongInfo(song: state.song),
-                    const SizedBox(height: 16),
-                    _ProgressBar(state: state),
-                    if (state.error != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        state.error!,
-                        style: const TextStyle(color: Colors.redAccent),
-                      ),
-                    ],
-                    const SizedBox(height: 16),
-                    _Controls(state: state),
-                    const SizedBox(height: 24),
+                  ),
+                  const SizedBox(height: 24),
+                  _SongInfo(song: song),
+                  const SizedBox(height: 16),
+                  _ProgressBar(state: state),
+                  if (state.error != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      state.error!,
+                      style: const TextStyle(color: Colors.redAccent),
+                    ),
                   ],
-                ),
+                  const SizedBox(height: 16),
+                  _Controls(state: state),
+                  const SizedBox(height: 24),
+                ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
