@@ -6,11 +6,12 @@ import 'package:spotify_app/presentation/home/bloc/news_songs_cubit.dart';
 import 'package:spotify_app/presentation/home/bloc/play_list_cubit.dart';
 import 'package:spotify_app/presentation/home/pages/home.dart';
 import 'package:spotify_app/presentation/library/pages/library.dart';
+import 'package:spotify_app/presentation/premium/pages/premium.dart';
 import 'package:spotify_app/presentation/profile/pages/profile.dart';
 import 'package:spotify_app/presentation/search/pages/search.dart';
 import 'package:spotify_app/presentation/song_player/widgets/mini_player.dart';
 
-/// Main screen after sign-in: four tabs, with the mini player sitting just
+/// Main screen after sign-in: five tabs, with the mini player sitting just
 /// above the bottom navigation bar.
 class RootPage extends StatefulWidget {
   const RootPage({super.key});
@@ -24,7 +25,13 @@ class _RootPageState extends State<RootPage> {
 
   // IndexedStack keeps every tab alive, so scroll position and search text
   // survive switching tabs.
-  static const _tabs = [HomePage(), SearchPage(), LibraryPage(), ProfilePage()];
+  static const _tabs = [
+    HomePage(),
+    SearchPage(),
+    LibraryPage(),
+    PremiumPage(),
+    ProfilePage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +80,11 @@ class _RootPageState extends State<RootPage> {
                     icon: Icon(Icons.library_music_outlined),
                     selectedIcon: Icon(Icons.library_music_rounded, color: AppColors.primary),
                     label: 'Library',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.workspace_premium_outlined),
+                    selectedIcon: Icon(Icons.workspace_premium_rounded, color: AppColors.primary),
+                    label: 'Premium',
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.person_outline_rounded),
