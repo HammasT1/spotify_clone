@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:spotify_app/common/helpers/is_dark_mode.dart';
+import 'package:spotify_app/core/configs/assets/app_vectors.dart';
 import 'package:spotify_app/core/configs/theme/app_colors.dart';
 import 'package:spotify_app/presentation/premium/bloc/premium_cubit.dart';
 import 'package:spotify_app/presentation/premium/models/plan.dart';
@@ -101,7 +103,12 @@ class _Header extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 40),
+          // White version of the logo so it stands out on the green banner.
+          SvgPicture.asset(
+            AppVectors.spotifyLogo,
+            height: 40,
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          ),
           const SizedBox(height: 12),
           Text(
             current == null ? 'Try Premium free for 1 month' : 'You\'re on ${current.name}',
