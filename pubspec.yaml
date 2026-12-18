@@ -42,16 +42,6 @@ dependencies:
   firebase_auth: ^6.1.1
   get_it: ^8.2.0
   dartz: ^0.10.1
-
-
-
-
-
-
-
-
-
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -78,6 +68,9 @@ flutter:
   assets:
     - assets/fonts/
     - assets/images/
+    - assets/data/
+    - assets/covers/
+    - assets/songs/
     - assets/vectors/
 
   # An image asset can refer to one or more resolution-specific "variants", see

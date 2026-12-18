@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1",
+    "title": "Midnight Drive",
+    "artist": "Nova Lane",
+    "duration": 214,
+    "releaseDate": "2026-11-28",
+    "coverUrl": "",
+    "songUrl": ""
+  },
+  {
+    "id": "2",
+    "title": "Golden Hour",
+    "artist": "The Paper Kites Club",
+    "duration": 187,
+    "releaseDate": "2026-11-12",
+    "coverUrl": "",
+    "songUrl": ""
+  },
+  {
+    "id": "3",
+    "title": "Echoes",
+    "artist": "Ayla Moon",
+    "duration": 241,
+    "releaseDate": "2026-10-30",
+    "coverUrl": "",
+    "songUrl": ""
+  },
+  {
+    "id": "4",
+    "title": "Neon Rain",
+    "artist": "Static Hearts",
+    "duration": 198,
+    "releaseDate": "2026-10-05",
+    "coverUrl": "",
+    "songUrl": ""
+  },
+  {
+    "id": "5",
+    "title": "Slow Burn",
+    "artist": "Rami Kade",
+    "duration": 226,
+    "releaseDate": "2026-09-18",
+    "coverUrl": "",
+    "songUrl": ""
+  },
+  {
+    "id": "6",
+    "title": "Paper Planes",
+    "artist": "Juno & The Tides",
+    "duration": 175,
+    "releaseDate": "2026-08-02",
+    "coverUrl": "",
+    "songUrl": ""
+  },
+  {
+    "id": "7",
+    "title": "City Lights",
+    "artist": "Nova Lane",
+    "duration": 203,
+    "releaseDate": "2026-06-21",
+    "coverUrl": "",
+    "songUrl": ""
+  }
+]
