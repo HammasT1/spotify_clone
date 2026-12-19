@@ -1,9 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:spotify_app/data/models/auth/create_user_req.dart';
 import 'package:spotify_app/data/models/auth/signin_user_req.dart';
+import 'package:spotify_app/domain/entities/auth/user.dart';
 
 abstract class AuthRepository {
   Future<Either> signup(CreateUserReq createUserReq);
 
   Future<Either> signin(SigninUserReq signinUSerReq);
+
+  Future<Either<String, UserEntity>> getUser();
+
+  Future<void> signout();
 }
